@@ -4,9 +4,6 @@
 |---|---|
 | **Project** | OceanEmbed, Subsurface Ocean Temperature Reconstruction |
 | **Context** | Smart India Hackathon 2026, Problem Statement 26066 |
-| **Document status** | Version 1.0 |
-| **Date** | 7 December 2026 |
-| **Repository** | https://github.com/KaviBharathi643/oceanembed |
 
 ---
 
