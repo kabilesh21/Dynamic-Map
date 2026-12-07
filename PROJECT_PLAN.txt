@@ -150,16 +150,6 @@ Priority order (highest first): Days 1, 7–9, 10–11, 20, then the rest. Exper
 - **Large files:** keep individual files well under GitHub's 100 MB hard limit; avoid adding anything above 50 MB.
 - **Daily routine:** pull, work, run tests, commit, push.
 
-Day 1 commands:
-
-```bash
-git clone https://github.com/KaviBharathi643/oceanembed.git
-cd oceanembed
-mkdir -p docs
-
-# copy README.md to the repository root (replace the old one)
-# copy REQUIREMENTS.md and PROJECT_PLAN.md into docs/
-
 # add these three lines to requirements.txt under "Visualization & Dashboard":
 #   fastapi>=0.100.0
 #   uvicorn>=0.23.0
