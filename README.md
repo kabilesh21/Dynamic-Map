@@ -231,7 +231,3 @@ This repository contains code and derived products only. Source datasets remain 
 ## 10. Contributing and Contact
 
 Issues and pull requests are welcome. Please open an issue to discuss significant changes first.
-
-**Maintainer:** [KaviBharathi643](https://github.com/KaviBharathi643)
-
-**Team:** [add team member names]
