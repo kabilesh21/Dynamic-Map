@@ -32,7 +32,7 @@ Both required authentication services (Copernicus Marine and NASA Earthdata) hav
 | **OSCAR Currents v2.0** | `current_u`, `current_v` | NASA/JPL PO.DAAC | **YES** (Earthdata) | **YES** (366 days) | **YES** (0.25° global grid) | **FULL AUTOMATION READY** |
 | **CCMP v3.1 10m Winds** | `wind_u`, `wind_v` | NASA/JPL PO.DAAC | **YES** (Earthdata) | **YES** (366 days) | **YES** (0.25° global grid) | **FULL AUTOMATION READY** |
 | **GLORYS12V1 Reanalysis** | `thetao` (Target) | Copernicus Marine | **YES** (Copernicus) | **YES** (366 days) | **YES** (0.083° global grid, 50 depths) | **FULL AUTOMATION READY** |
-| **Argo Float Profiles** | `TEMP`, `PRES` (Validation) | Coriolis / Ifremer | **NO** | **YES** (>500 profiles) | **YES** (Verified active floats) | **FULL AUTOMATION READY** |
+| **Argo Float Profiles** | `TEMP`, `PRES` (Validation) | Coriolis / Ifremer | **NO** | **YES** (852 QC'd profiles, 30 floats) | **YES** (672 collocated with pure-ocean patches) | **FULL AUTOMATION READY** |
 
 ---
 
@@ -166,4 +166,4 @@ When data acquisition is initiated, Cursor should execute acquisition in the fol
    - *Tool*: ERDDAP REST TableDAP client / `argopy`.
 
 ---
-*Verification Phase Complete. All accounts verified, endpoints confirmed, and 2024 data availability validated. Stopping without data acquisition.*
+*Verification Phase Complete. All accounts verified, endpoints confirmed, and 2024 data availability validated. Full-year 2024 acquisition and preprocessing were subsequently completed using `scripts/download/download_all.py --full` and `scripts/preprocess/run_preprocessing.py` (618,633 pure-ocean samples, 852 QC'd Argo profiles).*

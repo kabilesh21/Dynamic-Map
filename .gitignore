@@ -23,8 +23,9 @@ wheels/
 .installed.cfg
 *.egg
 
-# Jupyter Notebook checkpoints
+# Jupyter Notebook checkpoints & test cache
 .ipynb_checkpoints
+.pytest_cache/
 
 # Environment & Secrets
 .env
@@ -70,6 +71,7 @@ checkpoints/*
 !checkpoints/.gitkeep
 !checkpoints/oceanembed_best.pt
 !checkpoints/*.json
+!checkpoints/README.md
 *.pth
 *.ckpt
 wandb/

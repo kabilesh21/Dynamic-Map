@@ -1,3 +1,7 @@
+# OceanEmbed (SIH 2026 Problem Statement 26066)
+# Single source of truth for 2024 data acquisition, preprocessing, splits, and training.
+# Prototype 2025 H1 mock forecast files live separately in data/mock_forecast/.
+
 project:
   name: OceanEmbed
   problem_statement_id: 26066
