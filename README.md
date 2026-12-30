@@ -45,11 +45,11 @@ OceanEmbed is an oceanographic representation learning framework designed for sp
 
 ## Configuration
 
-Dataset parameters, bounding boxes, target grid resolution, and variables are governed strictly by [`config/dataset_config.yaml`](file:///e:/dp/projects/SIH26066/config/dataset_config.yaml).
+Dataset parameters, bounding boxes, target grid resolution, and variables are governed strictly by [`config/dataset_config.yaml`](config/dataset_config.yaml).
 
 - **Domain (Full)**: Lat [5.0, 30.0], Lon [45.0, 105.0]
 - **POC Domain (Bay of Bengal)**: Lat [5.0, 25.0], Lon [80.0, 100.0]
-- **Time Window**: 2024-01-01 to 2024-03-31
+- **Time Window**: Full Year 2024 (2024-01-01 to 2024-12-31, 366 daily slices)
 - **Grid**: 0.25° resolution, daily
 - **Input Variables**: `sst`, `sss`, `sla`, `current_u`, `current_v`, `wind_u`, `wind_v`
 - **Training Target**: `thetao` (GLORYS)

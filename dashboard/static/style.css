@@ -371,6 +371,7 @@ body {
   width: 100%;
   height: 100%;
   background: #D9EEF5;
+  overflow: hidden;
 }
 
 .sst-colorbar-legend {
@@ -526,21 +527,23 @@ body {
 .surface-and-grid-container {
   display: grid;
   grid-template-columns: 1fr 130px;
-  gap: 16px;
+  gap: 14px;
   align-items: start;
+  min-width: 0;
 }
 
 .surface-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .surface-card-mini {
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
   border-radius: 10px;
-  padding: 8px;
+  padding: 8px 4px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -548,6 +551,7 @@ body {
   justify-content: center;
   position: relative;
   overflow: hidden;
+  min-width: 0;
 }
 
 .surface-mini-heatmap {
@@ -652,20 +656,33 @@ body {
 }
 
 .profile-content-split {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 16px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1600px) {
+  .profile-content-split {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
 }
 
 .chart-wrapper {
   height: 290px;
+  width: 100%;
   position: relative;
 }
 
 .table-side-container {
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-width: 0;
 }
 
@@ -698,7 +715,8 @@ body {
 }
 
 .depth-table-scroll {
-  max-height: 246px;
+  width: 100%;
+  max-height: 260px;
   overflow-y: auto;
   overflow-x: auto;
   border: 1px solid var(--border-color);
@@ -984,7 +1002,8 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
   .profile-content-split {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
   }
 }
@@ -1152,3 +1171,239 @@ body {
     padding: 4px 6px;
   }
 }
+
+/* ==========================================================================
+   FUTURE FORECAST PROTOTYPE EXTENSION STYLES
+   ========================================================================== */
+.mode-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  background: #E2E8F0;
+  border-radius: 9999px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.btn-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.18s ease-in-out;
+  white-space: nowrap;
+}
+
+.btn-mode:hover:not(.active) {
+  background: #CBD5E1;
+  color: #0F172A;
+}
+
+.btn-mode.active {
+  background: #0F5B78;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(15, 91, 120, 0.28);
+}
+
+.btn-mode[data-mode="forecast"].active {
+  background: #0284C7;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.32);
+}
+
+.forecast-workflow-card {
+  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+  border: 1px solid #BAE6FD;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+}
+
+.forecast-workflow-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.forecast-prototype-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0284C7;
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.forecast-horizon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1px solid #7DD3FC;
+  color: #0369A1;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.forecast-disclaimer-tag {
+  font-size: 0.72rem;
+  color: #0284C7;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.forecast-timeline-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #BAE6FD;
+}
+
+.timeline-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0369A1;
+}
+
+.timeline-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-horizon {
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid #BAE6FD;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #0369A1;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-horizon:hover:not(.active) {
+  background: #E0F2FE;
+  border-color: #0284C7;
+}
+
+.btn-horizon.active {
+  background: #0284C7;
+  color: #FFFFFF;
+  border-color: #0284C7;
+  font-weight: 700;
+}
+
+.forecast-pipeline-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  flex: 1 1 120px;
+}
+
+.pipeline-step.highlight {
+  border-color: #0284C7;
+  background: #F8FAFC;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.12);
+}
+
+.step-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0369A1;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pipeline-step.highlight .step-badge {
+  background: #0284C7;
+}
+
+.step-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.2;
+}
+
+.step-sub {
+  font-size: 0.65rem;
+  color: #64748B;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.step-arrow {
+  width: 14px;
+  height: 14px;
+  color: #94A3B8;
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .forecast-pipeline-diagram {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .step-arrow {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+  .mode-toggle-group {
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-mode {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.74rem;
+    padding: 6px 8px;
+  }
+}
+

@@ -213,8 +213,11 @@ class OceanEmbedEngine:
 
         # Validate date
         if date not in self.date_points:
-            # Snap to closest date in 2024
-            date = "2024-11-15"
+            return {
+                "success": False,
+                "error": f"Date '{date}' is outside the available 2024 dataset (2024-01-01 to 2024-12-31). Please select a valid 2024 calendar date.",
+                "suggested_locations": self.get_demo_locations(),
+            }
 
         snap_lat = round(round(lat * 4.0) / 4.0, 2)
         snap_lon = round(round(lon * 4.0) / 4.0, 2)

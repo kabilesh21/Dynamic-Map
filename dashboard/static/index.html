@@ -16,6 +16,8 @@
   
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
 </head>
 <body>
 
@@ -59,26 +61,6 @@
           <i data-lucide="compass"></i>
           <span>Explore</span>
         </button>
-        <button class="nav-item" data-tab="predict">
-          <i data-lucide="activity"></i>
-          <span>Predict Profile</span>
-        </button>
-        <button class="nav-item" data-tab="datasources">
-          <i data-lucide="database"></i>
-          <span>Data Sources</span>
-        </button>
-        <button class="nav-item" data-tab="model">
-          <i data-lucide="cpu"></i>
-          <span>Model & Method</span>
-        </button>
-        <button class="nav-item" data-tab="validation">
-          <i data-lucide="shield-check"></i>
-          <span>Validation (ARGO)</span>
-        </button>
-        <button class="nav-item" data-tab="about">
-          <i data-lucide="info"></i>
-          <span>About Project</span>
-        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -103,20 +85,112 @@
         <div class="explore-header">
           <div class="explore-title-group">
             <h2>Explore the Ocean</h2>
-            <p>Select a location and date to predict the subsurface temperature profile using satellite-derived ocean surface conditions.</p>
+            <p id="explore-subtitle">Select a location and date to predict the subsurface temperature profile using satellite-derived ocean surface conditions.</p>
           </div>
           <div class="header-controls">
-            <div class="prototype-badge-pill" style="display: inline-flex; align-items: center; gap: 6px; background: #E0F2FE; color: #0369A1; padding: 6px 14px; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; border: 1px solid #BAE6FD;">
+            <!-- Mode Switcher -->
+            <div class="mode-toggle-group" id="mode-toggle-group">
+              <button type="button" class="btn-mode active" id="btn-mode-recon" data-mode="reconstruction" title="Historical 2024 Reconstruction Mode">
+                <i data-lucide="history" style="width: 14px; height: 14px;"></i>
+                <span>Historical Reconstruction (2024)</span>
+              </button>
+              <button type="button" class="btn-mode" id="btn-mode-forecast" data-mode="forecast" title="Future 6-Month Forecast Prototype">
+                <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
+                <span>Future Forecast — Prototype (2025 H1)</span>
+              </button>
+            </div>
+            <div class="prototype-badge-pill" id="prototype-badge-pill" style="display: inline-flex; align-items: center; gap: 6px; background: #E0F2FE; color: #0369A1; padding: 6px 14px; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; border: 1px solid #BAE6FD;">
               <i data-lucide="layers" style="width: 14px; height: 14px;"></i>
-              <span>Prototype Dataset: 2024 (Full Year)</span>
+              <span id="prototype-badge-text">Prototype Dataset: 2024 (Full Year)</span>
             </div>
             <div class="region-pill">
               <i data-lucide="map-pin" style="width: 15px; height: 15px;"></i>
               <span>Bay of Bengal</span>
             </div>
             <div class="date-select-pill">
+              <label for="explore-date-input" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">Date</label>
               <i data-lucide="calendar" style="width: 15px; height: 15px; color: var(--primary-ocean);"></i>
-              <input type="date" id="explore-date-input" value="2024-04-06" min="2024-01-01" max="2024-12-31">
+              <input type="date" id="explore-date-input" value="2024-04-06" min="2024-01-01" max="2024-12-31" aria-label="Select Date">
+            </div>
+          </div>
+        </div>
+
+        <!-- FUTURE FORECAST PROTOTYPE EXTENSION WORKFLOW & TIMELINE BANNER -->
+        <div id="forecast-workflow-card" class="forecast-workflow-card" style="display: none;">
+          <div class="forecast-workflow-top">
+            <div class="forecast-prototype-pill">
+              <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+              <span>PROTOTYPE DEMONSTRATION &bull; 6-MONTH EXTENSION</span>
+            </div>
+            <div class="forecast-horizon-pill" id="forecast-horizon-badge">
+              <i data-lucide="clock" style="width: 13px; height: 13px;"></i>
+              <span>Forecast Horizon: <strong id="forecast-horizon-text">70 days ahead</strong> (Baseline: 2025-01-01)</span>
+            </div>
+            <div class="forecast-disclaimer-tag">Simulated Surface Dynamics &bull; Frozen OceanEmbed CNN</div>
+          </div>
+
+          <!-- Interactive Horizon Timeline Bar -->
+          <div class="forecast-timeline-container">
+            <div class="timeline-label">Quick Horizon Presets:</div>
+            <div class="timeline-buttons" id="forecast-horizon-buttons">
+              <button type="button" class="btn-horizon" data-days="15" data-date="2025-01-16">+15d</button>
+              <button type="button" class="btn-horizon" data-days="30" data-date="2025-01-31">+1 Mo</button>
+              <button type="button" class="btn-horizon active" data-days="70" data-date="2025-03-12">+70d (Mar)</button>
+              <button type="button" class="btn-horizon" data-days="90" data-date="2025-04-01">+3 Mo</button>
+              <button type="button" class="btn-horizon" data-days="120" data-date="2025-05-01">+4 Mo</button>
+              <button type="button" class="btn-horizon" data-days="150" data-date="2025-05-31">+5 Mo</button>
+              <button type="button" class="btn-horizon" data-days="180" data-date="2025-06-30">+6 Mo (Max)</button>
+            </div>
+          </div>
+
+          <!-- Conceptual Pipeline Flow Diagram -->
+          <div class="forecast-pipeline-diagram">
+            <div class="pipeline-step">
+              <div class="step-badge">1</div>
+              <div class="step-info">
+                <div class="step-title">Historical Surface</div>
+                <div class="step-sub">2023–2024 Memory</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="step-arrow"></i>
+            <div class="pipeline-step">
+              <div class="step-badge">2</div>
+              <div class="step-info">
+                <div class="step-title">Surface Forecast</div>
+                <div class="step-sub">2025 H1 Slices</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="step-arrow"></i>
+            <div class="pipeline-step">
+              <div class="step-badge">3</div>
+              <div class="step-info">
+                <div class="step-title">7 Surface Variables</div>
+                <div class="step-sub">5×5 Patch Context</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="step-arrow"></i>
+            <div class="pipeline-step highlight">
+              <div class="step-badge">4</div>
+              <div class="step-info">
+                <div class="step-title">Frozen OceanEmbed CNN</div>
+                <div class="step-sub">Pretrained Model</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="step-arrow"></i>
+            <div class="pipeline-step">
+              <div class="step-badge">5</div>
+              <div class="step-info">
+                <div class="step-title">15 Depths Forecast</div>
+                <div class="step-sub">Subsurface Profile</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="step-arrow"></i>
+            <div class="pipeline-step">
+              <div class="step-badge">6</div>
+              <div class="step-info">
+                <div class="step-title">Argo Validation</div>
+                <div class="step-sub">Trajectory Match</div>
+              </div>
             </div>
           </div>
         </div>
@@ -149,21 +223,21 @@
               <!-- Coordinate & Action Inputs -->
               <div class="map-controls-bar">
                 <div class="input-box">
-                  <label>Latitude (&deg;N)</label>
+                  <label for="input-lat">Latitude (&deg;N)</label>
                   <input type="number" id="input-lat" step="0.25" min="5.0" max="25.0" value="14.00">
                 </div>
                 <div class="input-box">
-                  <label>Longitude (&deg;E)</label>
+                  <label for="input-lon">Longitude (&deg;E)</label>
                   <input type="number" id="input-lon" step="0.25" min="80.0" max="100.0" value="87.00">
                 </div>
                 <div class="input-box">
-                  <label>Selected Date</label>
+                  <label for="display-date">Selected Date</label>
                   <input type="text" id="display-date" value="2024-04-06" readonly style="color: var(--text-muted);">
                 </div>
               </div>
 
               <button id="btn-run-prediction" class="btn-predict-primary">
-                <span>Predict Subsurface Profile</span>
+                <span id="btn-predict-text">Predict Subsurface Profile</span>
                 <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
               </button>
 
@@ -188,7 +262,7 @@
             <!-- SURFACE CONDITIONS CARD -->
             <div class="app-card">
               <div class="card-header-clean">
-                <h3>Acquired Surface Observations <span style="font-weight: 500; font-size: 0.85rem; color: var(--text-muted);">(5&times;5 Spatial Context &bull; 25 grid cells)</span></h3>
+                <h3 id="surface-card-title">Acquired Surface Observations <span style="font-weight: 500; font-size: 0.85rem; color: var(--text-muted);">(5&times;5 Spatial Context &bull; 25 grid cells)</span></h3>
                 <i data-lucide="help-circle" style="width: 16px; height: 16px; color: var(--text-light); cursor: pointer;" title="5×5 Spatial Context: 25 grid cells surrounding the selected location used as CNN input."></i>
               </div>
 
@@ -264,7 +338,7 @@
               <div class="card-header-clean">
                 <div>
                   <h3 id="profile-card-title">OceanEmbed Prediction vs Argo Observation</h3>
-                  <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                  <div id="profile-card-subtitle" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
                     Independent Validation with Argo Float Observations
                   </div>
                 </div>
@@ -312,7 +386,7 @@
               </div>
 
               <!-- Scientific distinction note (Requirement 10) -->
-              <div class="scientific-note-box" style="margin-top: 12px; padding: 8px 12px; background: #F8FAFC; border-radius: 6px; font-size: 0.74rem; color: #475569; border-left: 3px solid #0F5B78; line-height: 1.45;">
+              <div id="scientific-note-box" class="scientific-note-box" style="margin-top: 12px; padding: 8px 12px; background: #F8FAFC; border-radius: 6px; font-size: 0.74rem; color: #475569; border-left: 3px solid #0F5B78; line-height: 1.45;">
                 <strong>Scientific Reference:</strong> GLORYS is used as the reconstruction training/reference dataset. Argo observations provide independent validation.
               </div>
 

@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from dashboard.engine import OceanEmbedEngine
+from dashboard.forecast_engine import OceanEmbedForecastEngine
 
 app = FastAPI(
     title="OceanEmbed Prototype API",
@@ -70,12 +71,29 @@ class PredictRequest(BaseModel):
     date: str = Field("2024-04-06", description="Calendar date (YYYY-MM-DD) in 2024")
 
 
+class ForecastRequest(BaseModel):
+    lat: float = Field(..., ge=5.0, le=25.0, description="Latitude (5°N to 25°N)")
+    lon: float = Field(..., ge=80.0, le=100.0, description="Longitude (80°E to 100°E)")
+    date: str = Field("2025-03-12", description="Calendar forecast date (YYYY-MM-DD) between 2025-01-01 and 2025-06-30")
+
+
 @app.get("/")
 def get_index():
     index_file = STATIC_DIR / "index.html"
     if index_file.exists():
         return FileResponse(index_file)
     return {"message": "OceanEmbed Prototype API is running. Frontend index.html being assembled."}
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def get_favicon():
+    fav = STATIC_DIR / "favicon.svg"
+    if fav.exists():
+        return FileResponse(fav, media_type="image/svg+xml")
+    fav_ico = STATIC_DIR / "favicon.ico"
+    if fav_ico.exists():
+        return FileResponse(fav_ico)
+    return JSONResponse(status_code=204, content={})
 
 
 @app.get("/api/health")
@@ -115,6 +133,29 @@ def predict_profile_get(
 ):
     engine = OceanEmbedEngine.get_instance()
     return engine.predict(lat=lat, lon=lon, date=date)
+
+
+@app.get("/api/forecast-demo-locations")
+def get_forecast_demo_locations():
+    engine = OceanEmbedForecastEngine.get_instance()
+    return {"demo_locations": engine.get_demo_locations()}
+
+
+@app.post("/api/forecast")
+def forecast_profile(req: ForecastRequest):
+    engine = OceanEmbedForecastEngine.get_instance()
+    result = engine.forecast(lat=req.lat, lon=req.lon, date=req.date)
+    return result
+
+
+@app.get("/api/forecast-get")
+def forecast_profile_get(
+    lat: float = Query(14.00, ge=5.0, le=25.0),
+    lon: float = Query(87.00, ge=80.0, le=100.0),
+    date: str = Query("2025-03-12"),
+):
+    engine = OceanEmbedForecastEngine.get_instance()
+    return engine.forecast(lat=lat, lon=lon, date=date)
 
 
 @app.get("/api/data-catalog")
