@@ -9,7 +9,7 @@ Architecture:
         → Profile Decoder (MLP 64→128→64→15)
         → 15-depth subsurface temperature profile (°C)
 
-Total parameters: ~120K
+Total trainable parameters: 120,655 (encoder: 94,848, embedding: 8,256, decoder: 17,551)
 """
 
 import torch

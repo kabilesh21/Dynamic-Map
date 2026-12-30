@@ -7,20 +7,21 @@ and automatically opens the default web browser.
 """
 
 import os
-import sys
 import time
 import webbrowser
 import threading
 import uvicorn
+
 
 def open_browser(url: str, delay: float = 1.2):
     time.sleep(delay)
     print(f"\n[OceanEmbed] Opening working prototype in browser: {url}")
     webbrowser.open(url)
 
+
 def main():
-    host = "127.0.0.1"
-    port = 8000
+    host = os.environ.get("OCEANEMBED_HOST", "127.0.0.1")
+    port = int(os.environ.get("OCEANEMBED_PORT", "8000"))
     url = f"http://{host}:{port}"
 
     print("=" * 70)
